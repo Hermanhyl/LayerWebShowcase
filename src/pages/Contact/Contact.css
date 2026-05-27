@@ -1,0 +1,109 @@
+.contact { padding-bottom: clamp(2rem, 4vw, 4rem); }
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-top: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+.contact__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.6rem;
+}
+
+.contact__col--wide { grid-column: 1 / -1; }
+
+.contact__addr {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.contact__hours { color: var(--meta); margin-top: 0.4rem; }
+
+.contact__big {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1vw + 1rem, 1.65rem);
+  font-weight: 300;
+  letter-spacing: -0.004em;
+  line-height: 1.2;
+}
+
+.contact__big a {
+  color: var(--ink);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--t-page) var(--ease-quiet), color var(--t-quick) var(--ease-quiet);
+  padding-bottom: 0.06em;
+}
+
+.contact__big a:hover {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+
+.contact__note {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+.contact__statement {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.3rem, 1.2vw + 0.95rem, 1.8rem);
+  line-height: 1.32;
+  color: var(--ink);
+  max-width: 36ch;
+}
+
+.contact__rule {
+  display: block;
+  border: 0;
+  height: 1px;
+  background: var(--ink);
+  margin: clamp(3rem, 5vw, 4rem) 0 1.4rem;
+  width: 100%;
+}
+
+.contact__signoff {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  color: var(--meta);
+}
+
+.contact__signoff-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  animation: contact-pulse 2.4s ease-in-out infinite;
+  transform: translateY(-1px);
+}
+
+.contact__signoff-ref { margin-left: auto; color: var(--meta-soft); }
+
+@keyframes contact-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1.0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__signoff-dot { animation: none; opacity: 0.8; }
+}
+
+@media (max-width: 720px) {
+  .contact__grid { grid-template-columns: 1fr; }
+}

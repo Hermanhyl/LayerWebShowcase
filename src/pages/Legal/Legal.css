@@ -1,0 +1,24 @@
+.legal { padding-bottom: clamp(2rem, 5vw, 4rem); }
+
+.legal__body {
+  padding-top: clamp(1rem, 3vw, 2rem);
+  max-width: 38rem;
+}
+
+.legal__body h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin-top: 2.2rem;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  letter-spacing: -0.004em;
+}
+
+.legal__body p {
+  font-size: 1.04rem;
+  line-height: 1.66;
+  color: var(--ink-soft);
+}
+
+.legal__body p + p { margin-top: 1.0em; }
