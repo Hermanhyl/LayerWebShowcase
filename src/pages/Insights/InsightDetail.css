@@ -1,0 +1,108 @@
+.insight {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.insight__head {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2rem, 3vw, 2.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-width: 60rem;
+}
+
+.insight__meta {
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.insight__date { font-family: var(--mono); color: var(--meta); font-variant-numeric: tabular-nums; }
+.insight__cat, .insight__author { color: var(--meta-soft); }
+
+.insight__title {
+  font-size: clamp(2.2rem, 2.5vw + 1.2rem, 3.6rem);
+  font-weight: 300;
+  letter-spacing: -0.014em;
+  line-height: 1.08;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.insight__rule {
+  width: clamp(6rem, 12vw, 9rem);
+  height: 1px;
+  background: var(--ink);
+  border: 0;
+  margin: 0.6rem 0;
+}
+
+.insight__lede {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 0.8vw + 0.95rem, 1.45rem);
+  line-height: 1.42;
+  color: var(--ink-soft);
+  max-width: 38rem;
+}
+
+.insight__body {
+  padding-top: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.insight__column {
+  max-width: 36rem;
+  margin-left: clamp(0rem, 4vw, 6rem);
+}
+
+.insight__column p {
+  font-size: 1.1rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.insight__column p + p { margin-top: 1.1em; }
+
+.insight__signoff {
+  margin-top: 2.2em !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--meta);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.insight__signoff-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.insight__foot { padding-top: clamp(3rem, 5vw, 4rem); }
+
+.insight__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.6rem;
+  margin-top: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.insight__back, .insight__next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  transition: color var(--t-quick) var(--ease-quiet);
+}
+
+.insight__next { text-align: right; }
+.insight__back:hover, .insight__next:hover { color: var(--accent); }
