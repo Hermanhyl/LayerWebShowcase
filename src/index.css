@@ -1,0 +1,162 @@
+/* Söderqvist & Reuther — global tokens, reset, type scale */
+
+:root {
+  /* Palette — Stockholm paper */
+  --paper: #F4F1EA;
+  --paper-deep: #EDE8DD;
+  --ink: #1C1F25;
+  --ink-soft: #2B2E35;
+  --meta: #5A5B5E;
+  --meta-soft: #807F7A;
+  --hairline: #C9C3B6;
+  --hairline-soft: #DAD4C6;
+  --accent: #7A5A2E;
+  --accent-soft: #9B7B49;
+
+  /* Typography */
+  --serif: 'Spectral', 'Sectra', 'Tiempos', Georgia, 'Times New Roman', serif;
+  --sans:  'IBM Plex Sans', 'Söhne', 'Inter', system-ui, -apple-system, sans-serif;
+  --mono:  'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Type scale (clamped) */
+  --t-display:  clamp(2.6rem, 3.2vw + 1.4rem, 5.0rem);
+  --t-title:    clamp(1.9rem, 1.6vw + 1.1rem, 2.9rem);
+  --t-heading:  clamp(1.35rem, 0.7vw + 1.0rem, 1.75rem);
+  --t-lede:     clamp(1.05rem, 0.35vw + 0.95rem, 1.25rem);
+  --t-body:     1.0625rem;
+  --t-small:    0.875rem;
+  --t-meta:     0.74rem;
+
+  /* Rhythm */
+  --line-tight: 1.18;
+  --line-snug:  1.32;
+  --line-read:  1.62;
+
+  /* Tracking */
+  --track-meta:    0.16em;
+  --track-display: -0.012em;
+
+  /* Layout */
+  --shell-x: clamp(1.25rem, 4vw, 3.5rem);
+  --shell-max: 76rem;
+  --read-max: 38rem;
+
+  --hairline-w: 1px;
+
+  /* Motion */
+  --ease-quiet:    cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-restrain: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-quick: 180ms;
+  --t-page:  320ms;
+  --t-slow:  600ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--t-body);
+  line-height: var(--line-read);
+  font-feature-settings: "kern", "liga", "onum", "pnum";
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  position: relative;
+  min-height: 100%;
+}
+
+/* Discreet paper grain — single fixed layer, low opacity */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.11  0 0 0 0 0.12  0 0 0 0 0.15  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+  background-size: 220px 220px;
+  opacity: 0.055;
+  mix-blend-mode: multiply;
+}
+
+#root { position: relative; z-index: 1; isolation: isolate; min-height: 100%; display: flex; flex-direction: column; }
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: rgba(122, 90, 46, 0.20); color: var(--ink); }
+
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
+
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: 0 var(--shell-x);
+}
+
+.meta {
+  font-family: var(--sans);
+  font-size: var(--t-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--meta);
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--t-small);
+  letter-spacing: 0.02em;
+  color: var(--meta);
+}
+
+.hairline {
+  height: var(--hairline-w);
+  background: var(--hairline);
+  width: 100%;
+  border: 0;
+  display: block;
+}
+
+.serif-display {
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: var(--line-tight);
+  letter-spacing: var(--track-display);
+}
+
+.read {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: var(--line-read);
+  color: var(--ink-soft);
+  max-width: var(--read-max);
+}
+
+.read p + p { margin-top: 1.05em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
