@@ -1,12 +1,18 @@
 import { Link } from 'react-router-dom'
 import { firm } from '../../data/firm'
+import { Logo } from '../Logo/Logo'
 import './Footer.css'
 
 export function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer className="site-footer">
-      <hr className="hairline site-footer__rule" />
+      <hr className="site-footer__top-rule" />
+
+      <div className="site-footer__lockup shell">
+        <Logo mode="lockup" tone="brass" size={36} />
+      </div>
+
       <div className="site-footer__inner shell">
         <div className="site-footer__col">
           <span className="meta">Registered office</span>

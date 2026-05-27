@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { firm, nav } from '../../data/firm'
 import { Clock } from '../Clock/Clock'
+import { Logo } from '../Logo/Logo'
 import './Header.css'
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+
+  const overHero = location.pathname === '/'
 
   useEffect(() => { setOpen(false) }, [location.pathname])
 
@@ -15,13 +19,25 @@ export function Header() {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const headerClass = [
+    'site-header',
+    overHero ? 'site-header--over' : 'site-header--solid',
+    scrolled ? 'is-scrolled' : '',
+    open ? 'is-menu-open' : '',
+  ].filter(Boolean).join(' ')
+
   return (
-    <header className="site-header">
+    <header className={headerClass}>
       <div className="site-header__inner shell">
-        <Link to="/" className="wordmark" aria-label={`${firm.name} — home`}>
-          <span className="wordmark__name">{firm.name}</span>
-          <span className="wordmark__mark" aria-hidden />
-          <span className="wordmark__descriptor">{firm.descriptor}</span>
+        <Link to="/" className="site-header__brand" aria-label={`${firm.name} — home`}>
+          <Logo mode="lockup" tone="brass" size={28} animate />
         </Link>
 
         <nav className="site-nav" aria-label="Primary">
@@ -36,6 +52,7 @@ export function Header() {
                   end={to === '/'}
                 >
                   <span className="site-nav__label">{label}</span>
+                  <span aria-hidden className="site-nav__rule" />
                 </NavLink>
               </li>
             ))}
@@ -54,7 +71,10 @@ export function Header() {
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen(v => !v)}
         >
-          <span aria-hidden>{open ? 'Close' : 'Menu'}</span>
+          <span aria-hidden className="site-header__toggle-label">{open ? 'Close' : 'Menu'}</span>
+          <span aria-hidden className="site-header__toggle-bars">
+            <span /><span />
+          </span>
         </button>
       </div>
 
