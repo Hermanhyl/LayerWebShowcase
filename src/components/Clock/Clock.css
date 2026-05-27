@@ -1,0 +1,37 @@
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clock__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: clock-pulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.clock__city {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+}
+
+.clock__sep { opacity: 0.55; }
+
+@keyframes clock-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1.0;  transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock__dot { animation: none; opacity: 0.85; }
+}

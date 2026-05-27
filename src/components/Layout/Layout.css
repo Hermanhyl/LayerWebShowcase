@@ -1,0 +1,15 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.layout__outlet {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__outlet > * {
+  flex: 1 0 auto;
+}
