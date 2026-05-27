@@ -1,0 +1,7 @@
+.monogram {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 240px;
+  aspect-ratio: 240 / 300;
+}
