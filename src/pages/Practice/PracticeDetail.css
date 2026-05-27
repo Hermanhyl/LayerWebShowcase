@@ -10,48 +10,48 @@
 .practice-detail__aside { padding-top: 0.3rem; }
 
 .practice-detail__engagements {
-  margin-top: 0.7rem;
+  margin-top: 0.8rem;
   display: flex;
   flex-direction: column;
 }
 
 .practice-detail__engagements li {
   font-family: var(--serif);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.5;
-  color: var(--ink-soft);
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--hairline-soft);
+  color: var(--bone-soft);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--hairline-faint);
   display: flex;
-  gap: 0.6rem;
+  gap: 0.7rem;
   align-items: baseline;
 }
 
 .practice-detail__engagements li::before {
   content: "—";
-  color: var(--meta-soft);
+  color: var(--brass-deep);
   font-family: var(--mono);
-  font-size: 0.8em;
+  font-size: 0.85em;
 }
 
 .practice-detail__copy p {
-  font-size: 1.08rem;
-  line-height: 1.66;
-  color: var(--ink-soft);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--bone-soft);
 }
 
 .practice-detail__copy a {
-  color: var(--ink);
-  background-image: linear-gradient(var(--accent), var(--accent));
+  color: var(--bone);
+  background-image: linear-gradient(var(--brass), var(--brass));
   background-repeat: no-repeat;
   background-size: 100% 1px;
   background-position: 0 100%;
   padding-bottom: 0.05em;
   transition: color var(--t-quick) var(--ease-quiet);
 }
-.practice-detail__copy a:hover { color: var(--accent); }
+.practice-detail__copy a:hover { color: var(--brass-soft); }
 
-.practice-detail__rule { margin: clamp(2rem, 4vw, 3rem) 0 1.6rem; }
+.practice-detail__rule { margin: clamp(2rem, 4vw, 3rem) 0 1.6rem; background: var(--hairline); }
 
 .practice-detail__pager {
   display: grid;
@@ -64,24 +64,24 @@
 .practice-detail__pager-back {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  color: var(--ink);
+  gap: 0.5rem;
+  color: var(--bone);
   font-family: var(--serif);
-  font-weight: 300;
-  font-size: 1.05rem;
+  font-weight: 500;
+  font-size: 1.1rem;
   transition: color var(--t-quick) var(--ease-quiet);
 }
 
-.practice-detail__pager-back {
-  text-align: center;
+.practice-detail__pager-link span:first-child,
+.practice-detail__pager-back span:first-child {
+  color: var(--meta);
 }
 
-.practice-detail__pager-link--next {
-  text-align: right;
-}
+.practice-detail__pager-back { text-align: center; }
+.practice-detail__pager-link--next { text-align: right; }
 
 .practice-detail__pager-link:hover,
-.practice-detail__pager-back:hover { color: var(--accent); }
+.practice-detail__pager-back:hover { color: var(--brass-soft); }
 
 @media (max-width: 720px) {
   .practice-detail__body { grid-template-columns: 1fr; }

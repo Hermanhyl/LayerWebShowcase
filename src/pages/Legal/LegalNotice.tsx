@@ -1,5 +1,6 @@
 import { PageTransition } from '../../components/PageTransition'
 import { PageHeader } from '../../components/PageHeader/PageHeader'
+import { Logo } from '../../components/Logo/Logo'
 import { firm } from '../../data/firm'
 import './Legal.css'
 
@@ -38,6 +39,10 @@ export default function LegalNotice() {
           <p>
             The contents of this website, including text, marks and design elements, are © {firm.name}. All rights reserved.
           </p>
+
+          <div className="legal__seal">
+            <Logo mode="mark" tone="brass" size={32} />
+          </div>
         </div>
       </section>
     </PageTransition>

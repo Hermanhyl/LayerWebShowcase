@@ -7,45 +7,47 @@
 
 .insights__item {
   border-top: 1px solid var(--hairline);
+  transition: background var(--t-quick) var(--ease-quiet);
 }
 
 .insights__item:last-child { border-bottom: 1px solid var(--hairline); }
+
+.insights__item:hover { background: var(--surface); }
 
 .insights__link {
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-rows: auto auto auto;
   column-gap: 2rem;
-  row-gap: 0.7rem;
-  padding: clamp(1.6rem, 2.5vw, 2.4rem) 0;
-  color: var(--ink);
+  row-gap: 0.8rem;
+  padding: clamp(1.8rem, 2.8vw, 2.6rem) clamp(0.5rem, 1.5vw, 1.5rem);
+  color: var(--bone);
 }
 
 .insights__row {
   grid-column: 1 / -1;
   display: flex;
-  gap: 1.2rem;
+  gap: 1.4rem;
   align-items: baseline;
 }
 
 .insights__date {
   font-family: var(--mono);
-  color: var(--meta);
-  letter-spacing: 0.05em;
+  color: var(--brass-soft);
+  letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
 }
 
-.insights__cat {
-  color: var(--meta-soft);
-}
+.insights__cat { color: var(--meta); }
 
 .insights__title {
   grid-column: 1 / -1;
-  font-size: clamp(1.4rem, 1.4vw + 0.9rem, 2.0rem);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1.4vw + 0.9rem, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.14;
+  color: var(--bone);
   margin-bottom: 0.2rem;
   max-width: 30ch;
   transition: color var(--t-quick) var(--ease-quiet);
@@ -53,18 +55,23 @@
 
 .insights__summary {
   grid-column: 1 / -1;
-  font-size: 1.02rem;
-  line-height: 1.55;
-  color: var(--ink-soft);
+  font-size: 1.04rem;
+  line-height: 1.58;
+  color: var(--bone-soft);
   max-width: 56ch;
 }
 
 .insights__author {
   grid-column: 1 / -1;
   color: var(--meta);
+  font-style: italic;
+  font-family: var(--serif);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
 }
 
-.insights__link:hover .insights__title { color: var(--accent); }
+.insights__link:hover .insights__title { color: var(--brass-soft); }
 
 @media (max-width: 520px) {
   .insights__row { gap: 0.9rem; }

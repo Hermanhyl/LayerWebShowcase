@@ -19,26 +19,27 @@
 .person__facts {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--hairline-soft);
+  gap: 1.1rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--hairline);
 }
 
-.person__facts > div { display: flex; flex-direction: column; gap: 0.25rem; }
+.person__facts > div { display: flex; flex-direction: column; gap: 0.3rem; }
 
 .person__facts dd {
   font-family: var(--serif);
-  font-size: 0.96rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--bone-soft);
 }
 
 .person__email {
   position: relative;
   padding-bottom: 1px;
-  color: var(--ink);
+  color: var(--bone);
   font-style: italic;
   font-family: var(--serif);
+  transition: color var(--t-quick) var(--ease-quiet);
 }
 
 .person__email::after {
@@ -46,28 +47,28 @@
   position: absolute;
   inset: auto 0 -1px 0;
   height: 1px;
-  background: var(--accent);
+  background: var(--brass);
 }
-.person__email:hover { color: var(--accent); }
+.person__email:hover { color: var(--brass-soft); }
 
 .person__copy p {
-  font-size: 1.08rem;
-  line-height: 1.66;
-  color: var(--ink-soft);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: var(--bone-soft);
 }
 
 .person__copy a {
-  color: var(--ink);
-  background-image: linear-gradient(var(--accent), var(--accent));
+  color: var(--bone);
+  background-image: linear-gradient(var(--brass), var(--brass));
   background-repeat: no-repeat;
   background-size: 100% 1px;
   background-position: 0 100%;
   padding-bottom: 0.05em;
   transition: color var(--t-quick) var(--ease-quiet);
 }
-.person__copy a:hover { color: var(--accent); }
+.person__copy a:hover { color: var(--brass-soft); }
 
-.person__rule { margin: clamp(2rem, 4vw, 3rem) 0 1.6rem; }
+.person__rule { margin: clamp(2rem, 4vw, 3rem) 0 1.6rem; background: var(--hairline); }
 
 .person__pager {
   display: flex;
@@ -80,16 +81,18 @@
 .person__pager-back, .person__pager-next {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  color: var(--ink);
+  gap: 0.5rem;
+  color: var(--bone);
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   transition: color var(--t-quick) var(--ease-quiet);
 }
 
-.person__pager-next { text-align: right; }
+.person__pager-back span:first-child,
+.person__pager-next span:first-child { color: var(--meta); }
 
-.person__pager-back:hover, .person__pager-next:hover { color: var(--accent); }
+.person__pager-next { text-align: right; }
+.person__pager-back:hover, .person__pager-next:hover { color: var(--brass-soft); }
 
 @media (max-width: 720px) {
   .person__body { grid-template-columns: 1fr; row-gap: 2rem; }
