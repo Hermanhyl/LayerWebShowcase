@@ -49,7 +49,6 @@ export function Header() {
                   className={({ isActive }) =>
                     'site-nav__link' + (isActive ? ' is-active' : '')
                   }
-                  end={to === '/'}
                 >
                   <span className="site-nav__label">{label}</span>
                   <span aria-hidden className="site-nav__rule" />
@@ -93,7 +92,6 @@ export function Header() {
                 className={({ isActive }) =>
                   'mobile-nav__link' + (isActive ? ' is-active' : '')
                 }
-                end={to === '/'}
                 tabIndex={open ? 0 : -1}
               >
                 {label}

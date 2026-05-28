@@ -1,10 +1,11 @@
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import type { ReactNode } from 'react'
+import { easeQuiet, easeRestrain } from '../lib/motion'
 
-const variants = {
+const variants: Variants = {
   initial: { opacity: 0, y: 8 },
-  enter:   { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.22, 0.61, 0.36, 1] } },
-  exit:    { opacity: 0, y: 0, transition: { duration: 0.18, ease: [0.4, 0, 0.2, 1] } },
+  enter:   { opacity: 1, y: 0, transition: { duration: 0.32, ease: easeQuiet } },
+  exit:    { opacity: 0, y: 0, transition: { duration: 0.18, ease: easeRestrain } },
 }
 
 export function PageTransition({ children }: { children: ReactNode }) {

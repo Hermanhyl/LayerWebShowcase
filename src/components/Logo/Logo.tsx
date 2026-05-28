@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
+import { easeQuiet } from '../../lib/motion'
 import './Logo.css'
 
 type Mode = 'mark' | 'lockup'
@@ -66,13 +67,13 @@ function Lockup({ tone, size, animate, title }: { tone: Tone; size: number; anim
 }
 
 function Glyphs({ color, dot, animate }: { color: string; dot: string; animate: boolean }) {
-  const draw = {
+  const draw: Variants = {
     initial: { pathLength: 0, opacity: 0 },
-    animate: { pathLength: 1, opacity: 1, transition: { duration: 1.4, ease: [0.22, 0.61, 0.36, 1], delay: 0.2 } },
+    animate: { pathLength: 1, opacity: 1, transition: { duration: 1.4, ease: easeQuiet, delay: 0.2 } },
   }
-  const fade = {
+  const fade: Variants = {
     initial: { opacity: 0, scale: 0.6 },
-    animate: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: [0.22, 0.61, 0.36, 1], delay: 1.4 } },
+    animate: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: easeQuiet, delay: 1.4 } },
   }
 
   const STROKE = 1.4
